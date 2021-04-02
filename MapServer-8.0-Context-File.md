@@ -56,7 +56,7 @@ This is primarily a resource to support the configuration of the MapServer CGI a
 ### Source Files Changed
 
 * _mapserv.c_: load context file, abort if not found
-* _mapservutil.c_: msCGILoadMap() uses msContextGetEnv()
+* _mapservutil.c_: msCGILoadMap() uses msContextGetEnv() instead of getenv(); adds contextObj to mapObj.
 
 ### Build Files Changed
 
