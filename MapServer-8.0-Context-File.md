@@ -36,7 +36,11 @@ The current proof of concept implementation requires the context file, although 
 #
 CONTEXT
   ENV
-    MS_MAP_NO_PATH "true" # only maps listed below are allowed
+    # Available variables (https://mapserver.org/environment_variables.html):
+    #   MS_MAP_PATTERN - regex used to validate map variable values
+    #   MS_MAPFILE - default mapfile if no value is passed in the map variable
+    #   MS_MAP_NO_PATH - limits access to a curated set of maps (by key)
+    MS_MAP_NO_PATH "true"
   END
   MAPS
     MAP1 "/opt/mapserver/myapp/map1.map"
