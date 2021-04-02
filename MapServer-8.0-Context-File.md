@@ -77,7 +77,7 @@ The intention is to improve overall security. Context files would need to stored
 
 ## Performance Implications
 
-The context file will have to be read and processed incurring a bit of overhead. Although given the IO of typical MapServer request we would expect the impact to be relatively small.  
+The context file will have to be read and processed incurring a bit of overhead. Although given the I/O of typical MapServer request we would expect the impact to be relatively small.  
 
 ## Ticket ID and References
 
