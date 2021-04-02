@@ -21,8 +21,8 @@ We propose introducing a mapserver context file (basically an ini file) that is 
 The context file would look similar to a mapfile with familiar SECTION ... END constructs. In fact, we can use the existing lexer to process the file without incurring the overhead of another parser or any dependencies on other libraries. The contextObj stucture is basically just a series of hashes used to group similar configuration elements. Currently it consists of:
 
 * ENV: references to the various environment variables currently supports (e.g. MS_MAP_NO_PATH)
-* MAPS: a curated list of mapfiles available identified by a key. If MS_MAP_NO_PATH is set then **only** those keys can be used with the CGI map parameter.
-* PLUGINS: a curated list of plugins list of plugins identified by a key.
+* MAPS: a curated list of mapfiles available identified by a key. If MS_MAP_NO_PATH is set then **only** those keys can be used with the CGI map parameter. This is currently supported via environment variables.
+* PLUGINS: a curated list of plugins list of plugins identified by a key. This is new functionality.
 
 Other sections could include METADATA and VALIDATION.
 
