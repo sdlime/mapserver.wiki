@@ -24,7 +24,7 @@ At present, a single environment variable (MS_CONTEXT_FILE) is referenced to det
 
 ### Processing the Context File
 
-The context file would look similar to a mapfile with familiar SECTION ... END constructs. In fact, we can use the existing lexer to process the file without incurring the overhead of another parser or any dependencies on other libraries. The contextObj stucture is basically just a series of hashes used to group similar configuration elements. Currently it consists of:
+The context file would look similar to a mapfile with familiar SECTION ... END constructs. In fact, we can use the existing lexer to process the file without incurring the overhead of another parser or dependencies on other libraries. The contextObj stucture is basically just a series of hashes used to group similar configuration elements. Currently it consists of:
 
 * ENV: references to the various environment variables currently supports (e.g. MS_MAP_NO_PATH)
 * MAPS: a curated list of mapfiles available identified by a key. If MS_MAP_NO_PATH is set then **only** those keys can be used with the CGI map parameter. This is currently supported via environment variables.
@@ -83,7 +83,7 @@ TBD
 
 ## Backwards Compatibility Issues
 
-This depends largely on whether a context file is required or not. If required then this obvious represents a departure from previous versions of MapServer. This will need to be the case if we really want to improve the configuration separation for certain parts of the mapfile, for example plugins. 
+This depends largely on whether a context file is required or not. If required then this obvious represents a departure from previous versions of MapServer. This will need to be the case if we really want to improve configuration separation for certain parts of the mapfile, for example plugins. 
 
 ## Security Implementations
 
@@ -91,7 +91,7 @@ The intention is to improve overall security. Context files would need to stored
 
 ## Performance Implications
 
-The context file will have to be read and processed incurring a bit of overhead. Although given the I/O of typical MapServer request we would expect the impact to be relatively small.  
+The context file will have to be read and processed incurring a bit of overhead. Although given the I/O associated with a typical MapServer request we would expect the impact to be relatively small.  
 
 ## Ticket ID and References
 
