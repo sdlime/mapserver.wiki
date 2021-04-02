@@ -24,19 +24,19 @@ At present, a single environment variable (MS_CONTEXT_FILE) is referenced to det
 
 ### Processing the Context File
 
-The context file would look similar to a mapfile with familiar SECTION ... END constructs. In fact, we can use the existing lexer to process the file without incurring the overhead of another parser or dependencies on other libraries. The contextObj stucture is basically just a series of hashes used to group similar configuration elements. Currently it consists of:
+The context file would look similar to a mapfile with familiar SECTION ... END constructs. In fact, we can use the existing lexer to process the file without incurring the overhead of adding another parser or dependencies on other libraries. The contextObj stucture is basically just a series of hashes (hashObj) used to group similar configuration elements. Currently it consists of:
 
 * ENV: references to the various environment variables currently supports (e.g. MS_MAP_NO_PATH)
 * MAPS: a curated list of mapfiles available identified by a key. If MS_MAP_NO_PATH is set then **only** those keys can be used with the CGI map parameter. This is currently supported via environment variables.
 * PLUGINS: a curated list of plugins list of plugins identified by a key. This is new functionality.
 
-Other sections could include METADATA and VALIDATION.
+Other sections could include METADATA and VALIDATION - places general purpose configuration information is held.
 
 ### Relationship to the Mapfile
 
 The current proof of concept implementation requires the context file. Upon successful loading of both the context and the map files the contextObj is added to the mapObj as a read-only member so that it can be referenced as necessary. Destroying the mapObj does not destroy the contextObj, that is done separately.
 
-One challenge is that not all bits of MapServer code that reference environment variables (e.g. msFontCacheSetup() in fontcache.c) have access to the mapObj. One easy solution would be to push all key/value pairs defined in the ENV section into the environment using putenv() so that no changes will be need elsewhere.
+One challenge is that not all bits of MapServer code that reference environment variables (e.g. msFontCacheSetup() in fontcache.c) have access to the mapObj. One easy solution would be to push all key/value pairs defined in the ENV section into the environment using putenv() so that no changes would be needed elsewhere.
 
 ### File Definition
 
