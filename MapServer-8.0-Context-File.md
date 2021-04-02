@@ -55,12 +55,14 @@ This is primarily a resource to support the configuration of the MapServer CGI a
 
 ### Source Files Changed
 
-* _mapserv.c_: load context file, abort if not found
-* _mapservutil.c_: msCGILoadMap() uses msContextGetEnv() instead of getenv(); adds contextObj to mapObj.
+* _mapserv.c_: load context file, abort if not found.
+* _mapserver.h_: add context member to mapObj struct.
+* _mapfile.c_: initialize context member of mapObj struct to NULL.
+* _mapservutil.c_: msCGILoadMap() uses msContextGetEnv() instead of getenv(); adds contextObj reference to mapObj.
 
 ### Build Files Changed
 
-*_ CMakeLists.txt_: typical integration of new source files
+*_ CMakeLists.txt_: typical integration of new source files.
 
 ## Limitations/Caveats
 TBD
