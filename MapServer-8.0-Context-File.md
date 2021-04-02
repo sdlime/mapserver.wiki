@@ -76,7 +76,7 @@ This is primarily a resource to support the configuration of the MapServer CGI a
 
 ### Build Files Changed
 
-*_ CMakeLists.txt_: typical integration of new source files.
+* _CMakeLists.txt_: typical integration of new source files.
 
 ## Limitations/Caveats
 TBD
