@@ -87,7 +87,7 @@ This depends largely on whether a context file is required or not. If required t
 
 ## Security Implementations
 
-The intention is to improve overall security. Context files would need to stored in trusted locations with access limited to appropriate individuals.
+The intention is to improve overall security and ease of configuration. Context files would need to stored in trusted locations with access limited to appropriate individuals.
 
 ## Performance Implications
 
