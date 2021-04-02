@@ -16,7 +16,7 @@ While much of this could be done via environment variables it becomes cumbersome
 
 ## Proposed Approach
 
-We propose introducing a mapserver context file (basically an ini file) that is loaded by the MapServer CGI at runtime and provides site-level configuration beyond what is done with a mapfile. At present a single environment variable (MS_CONTEXT_FILE) is referenced to determine what context file to load. This allows different deployments on the same server to operate under different contexts. It should be possible to set the context via other mechanisms (e.g. at compile time) but that needs to be further investigated.
+We propose introducing a mapserver context file (basically an ini file) that is loaded by the MapServer CGI at runtime and provides site-level configuration beyond what is done with a mapfile. At present, a single environment variable (MS_CONTEXT_FILE) is referenced to determine what context file to load. This allows different deployments on the same server to operate under different contexts. It should be possible to set the context via other mechanisms (e.g. at compile time) but that needs to be further investigated.
 
 The context file would look similar to a mapfile with familiar SECTION ... END constructs. In fact, we can use the existing lexer to process the file without incurring the overhead of another parser or any dependencies on other libraries. The contextObj stucture is basically just a series of hashes used to group similar configuration elements. Currently it consists of:
 
@@ -26,9 +26,9 @@ The context file would look similar to a mapfile with familiar SECTION ... END c
 
 Other sections could include METADATA and VALIDATION.
 
-The current proof of concept implementation requires the context file, although it wouldn't have to be. Upon successful loading of both the context and the map files the contextObj is added to the mapObj as a read-only member so that it can be referenced as necessary. Destroying the mapObj does not destroy the contextObj, rather that is done separately.
+The current proof of concept implementation requires the context file. Upon successful loading of both the context and the map files the contextObj is added to the mapObj as a read-only member so that it can be referenced as necessary. Destroying the mapObj does not destroy the contextObj, that is done separately.
 
-One challenge is that not all bits of code that reference environment variables (e.g. msFontCacheSetup() in fontcache.c) have access to the mapObj so it would make sense to push all key/value pairs defined in the ENV section into the environment using putenv().
+One challenge is that not all bits of code that reference environment variables (e.g. msFontCacheSetup() in fontcache.c) have access to the mapObj. One easy solution would be to push all key/value pairs defined in the ENV section into the environment using putenv() so that no changes will be need elsewhere.
 
 ### File Definition
 
