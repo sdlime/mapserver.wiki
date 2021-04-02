@@ -12,7 +12,7 @@ Securing the MapServer CGI application requires setting environment variables at
 * all mapfiles could be defined as immutable - so no runtime changes would be allowed site-wide
 * validation patterns for common attributes - for consistency
 
-While much of this could all be done via environment variables it becomes cumbersome and error prone.
+While much of this could be done via environment variables it becomes cumbersome and error prone.
 
 ## Proposed Approach
 
