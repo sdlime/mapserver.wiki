@@ -85,6 +85,8 @@ TBD
 
 This depends largely on whether a context file is required or not. If required then this obvious represents a departure from previous versions of MapServer. This will need to be the case if we really want to improve configuration separation for certain parts of the mapfile, for example plugins. 
 
+The regression test suite would need its own context file added.
+
 ## Security Implementations
 
 The intention is to improve overall security and ease of configuration. Context files would need to stored in trusted locations with access limited to appropriate individuals.
