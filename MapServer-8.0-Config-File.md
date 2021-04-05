@@ -16,15 +16,15 @@ While much of this could be done via environment variables it becomes cumbersome
 
 ## Proposed Approach
 
-We propose introducing a mapserver context file (basically an ini file) that is loaded by the MapServer CGI at runtime and provides site-level configuration apart from what is done with a mapfile. 
+We propose introducing a mapserver config file (basically an ini file) that is loaded by the MapServer CGI at runtime and provides site-level configuration apart from what is done with a mapfile. 
 
-### Identifying the Context File
+### Identifying the Config File
 
-At present, a single environment variable (MS_CONTEXT_FILE) is referenced to determine what context file to load. While it's somewhat ironic to propose using an environment variable to specify a configuration file that avoids setting environment variables - in this instance the approach allows different deployments on the same server to operate under different contexts. It should be possible to set the context via other mechanisms (e.g. at compile time) but that needs to be further investigated.
+At present, a single environment variable (MS_CONFIG_FILE) is referenced to determine what config file to load. While it's somewhat ironic to propose using an environment variable to specify a configuration file that avoids setting environment variables - in this instance the approach allows different deployments on the same server to operate under different configs. It should be possible to set the config file via other mechanisms (e.g. at compile time) but that needs to be further investigated.
 
-### Processing the Context File
+### Processing the Confing File
 
-The context file would look similar to a mapfile with familiar SECTION ... END constructs. In fact, we can use the existing lexer to process the file without incurring the overhead of adding another parser or dependencies on other libraries. The contextObj stucture is basically just a series of hashes (hashObj) used to group similar configuration elements. Currently it consists of:
+The config file would look similar to a mapfile with familiar SECTION ... END constructs. In fact, we can use the existing lexer to process the file without incurring the overhead of adding another parser or dependencies on other libraries. The configObj stucture is basically just a series of hashes (hashObj) used to group similar configuration elements. Currently it consists of:
 
 * ENV: references to the various environment variables currently supports (e.g. MS_MAP_NO_PATH)
 * MAPS: a curated list of mapfiles available identified by a key. If MS_MAP_NO_PATH is set then **only** those keys can be used with the CGI map parameter. This is currently supported via environment variables.
@@ -34,7 +34,7 @@ Other sections could include METADATA and VALIDATION - places general purpose co
 
 ### Relationship to the Mapfile
 
-The current proof of concept implementation requires the context file. Upon successful loading of both the context and the map files the contextObj is added to the mapObj as a read-only member so that it can be referenced as necessary. Destroying the mapObj does not destroy the contextObj, that is done separately.
+The current proof of concept implementation requires the config file. Upon successful loading of both the config and the map files the configObj is added to the mapObj as a read-only member so that it can be referenced as necessary. Destroying the mapObj does not destroy the configObj, that is done separately.
 
 One challenge is that not all bits of MapServer code that reference environment variables (e.g. msFontCacheSetup() in fontcache.c) have access to the mapObj. One easy solution would be to push all key/value pairs defined in the ENV section into the environment using putenv() so that no changes would be needed elsewhere.
 
@@ -42,9 +42,9 @@ One challenge is that not all bits of MapServer code that reference environment 
 
 ```
 #
-# Example Context File
+# Example Config File
 #
-CONTEXT
+CONFIG
   ENV
     # Available variables (https://mapserver.org/environment_variables.html):
     #   MS_MAP_PATTERN - regex used to validate map variable values
@@ -65,14 +65,14 @@ This is primarily a resource to support the configuration of the MapServer CGI a
 
 ### New Source Files
 
-* _mapserver-context.cpp/mapserver-context.h_: core implementation, defines loading function and helper functions (e.g. msContextGetEnv()) that preserve backward-compatibility (check environment and then context).
+* _mapserver-config.cpp/mapserver-config.h_: core implementation, defines loading function and helper functions (e.g. msConfigGetEnv()) that preserve backward-compatibility (check environment and then the config).
 
 ### Source Files Changed
 
-* _mapserv.c_: load context file, abort if not found.
-* _mapserver.h_: add context member to mapObj struct.
-* _mapfile.c_: initialize context member of mapObj struct to NULL.
-* _mapservutil.c_: msCGILoadMap() uses msContextGetEnv() instead of getenv(); adds contextObj reference to mapObj.
+* _mapserv.c_: load config file, abort if not found.
+* _mapserver.h_: add config member to mapObj struct.
+* _mapfile.c_: initialize config member of mapObj struct to NULL.
+* _mapservutil.c_: msCGILoadMap() uses msConfigGetEnv() instead of getenv(); adds configObj reference to mapObj.
 
 ### Build Files Changed
 
@@ -83,17 +83,17 @@ TBD
 
 ## Backwards Compatibility Issues
 
-This depends largely on whether a context file is required or not. If required then this obvious represents a departure from previous versions of MapServer. This will need to be the case if we really want to improve configuration separation for certain parts of the mapfile, for example plugins. 
+This depends largely on whether a config file is required or not. If required then this obvious represents a departure from previous versions of MapServer. This will need to be the case if we really want to improve configuration separation for certain parts of the mapfile, for example plugins. 
 
-The regression test suite would need its own context file added.
+The regression test suite would need its own config file added.
 
 ## Security Implementations
 
-The intention is to improve overall security and ease of configuration. Context files would need to stored in trusted locations with access limited to appropriate individuals.
+The intention is to improve overall security and ease of configuration. Config files would need to stored in trusted locations with access limited to appropriate individuals.
 
 ## Performance Implications
 
-The context file will have to be read and processed incurring a bit of overhead. Although given the I/O associated with a typical MapServer request we would expect the impact to be relatively small.  
+The config file will have to be read and processed incurring a bit of overhead. Although given the I/O associated with a typical MapServer request we would expect the impact to be relatively small.  
 
 ## Ticket ID and References
 
