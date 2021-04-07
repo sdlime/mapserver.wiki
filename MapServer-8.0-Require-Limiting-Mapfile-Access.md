@@ -1,7 +1,7 @@
 **Author:** Steve Lime<br>
 **Contact:** steve.lime@state.mn.us<br>
 **Status:** In progress<br>
-**Last update:** 2021-04-05<br>
+**Last update:** 2021-04-06<br>
 **Version:** MapServer 8.0<br>
 
 ## Overview
@@ -18,6 +18,8 @@ I propose two changes to the msCGILoadMap() function:
 ## Backwards Compatibility Issues 
 
 This is a breaking change for installs that are not limiting mapfile access - a good thing IMHO. Sites that are using the environment variables would likely not notice. The patch could easily be applied to existing branches.
+
+The regression test suite scripts will need to be updated to set a reasonable MS_MAP_PATTERN.
 
 ## Security Implementations
 
