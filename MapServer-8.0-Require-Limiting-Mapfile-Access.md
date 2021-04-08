@@ -19,7 +19,10 @@ I propose two changes to the msCGILoadMap() function:
 
 This is a breaking change for installs that are not limiting mapfile access - a good thing IMHO. Sites that are using the environment variables would likely not notice. The patch could easily be applied to existing branches.
 
-The regression test suite scripts will need to be updated to set a reasonable MS_MAP_PATTERN.
+The regression test suite will break with this change, how to handle?
+
+1. Could require setting a value for MS_MAP_PATTERN.
+2. As Even pointed out, perhaps there is a way to differentiate between CGI and command-line execution. In CGI environment, https://tools.ietf.org/html/rfc3875 requires that SERVER_NAME is set.
 
 ## Security Implementations
 
@@ -31,6 +34,4 @@ None.
 
 ## Ticket ID and References
 
-The proposed changes are in place as part of the site config proof-of-concept if curious:
-
-* [mapservutil.c](https://github.com/sdlime/mapserver/blob/context/mapservutil.c) (starting at line 196)
+https://github.com/MapServer/MapServer/pull/6284
