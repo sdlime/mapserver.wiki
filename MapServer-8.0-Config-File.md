@@ -6,13 +6,13 @@
 
 ## Overview
 
-Securing the MapServer CGI application requires setting environment variables at the web server level. While not particularly difficult it does require access to web server configuration files and the approach can vary greatly from platform to platform. In addition there are opportunities to improve overall MapServer security at the mapfile level by allowing a site administrator to set restrictions at a site level. For example:
+Securing the MapServer CGI application requires setting environment variables at the web server level. While not particularly difficult it does require access to web server configuration files and the approach can vary greatly from platform to platform. FastCGI implementations have uneven support for environment variables and this approach would standardize things. In addition, there are opportunities to improve overall MapServer security at the mapfile level by allowing a site administrator to set restrictions at a site level. For example:
 
 * a registry of plugins can be defined centrally to limit what can be specified within a mapfile
 * all mapfiles could be defined as immutable - so no runtime changes would be allowed site-wide
 * validation patterns for common attributes - for consistency
 
-While much of this could be done via environment variables it becomes cumbersome and error prone.
+While much of this could be done via environment variables it becomes cumbersome and error prone. This approach largely abandons environment variables with one notable exception described below.
 
 ## Proposed Approach
 
@@ -20,7 +20,7 @@ We propose introducing a mapserver config file (basically an ini file) that is l
 
 ### Identifying the Config File
 
-At present, a single environment variable (MS_CONFIG_FILE) is referenced to determine what config file to load. While it's somewhat ironic to propose using an environment variable to specify a configuration file that avoids setting environment variables - in this instance the approach allows different deployments on the same server to operate under different configs. It should be possible to set the config file via other mechanisms (e.g. at compile time) but that needs to be further investigated.
+At present, a single environment variable (MS_CONFIG_FILE) is referenced to determine what config file to load. While it's somewhat ironic to propose using an environment variable to specify a configuration file that avoids setting environment variables - in this instance the approach allows different deployments (vhosts) on the same server to operate under different configs. It should be possible to set the config file via other mechanisms (e.g. at compile time) but that needs to be further investigated.
 
 ### Processing the Confing File
 
@@ -36,7 +36,7 @@ Other sections could include METADATA and VALIDATION - places general purpose co
 
 The current proof of concept implementation requires the config file. Upon successful loading of both the config and the map files the configObj is added to the mapObj as a read-only member so that it can be referenced as necessary. Destroying the mapObj does not destroy the configObj, that is done separately.
 
-One challenge is that not all bits of MapServer code that reference environment variables (e.g. msFontCacheSetup() in fontcache.c) have access to the mapObj. One easy solution would be to push all key/value pairs defined in the ENV section into the environment using putenv() so that no changes would be needed elsewhere.
+One challenge is that not all bits of MapServer code that reference environment variables (e.g. msFontCacheSetup() in fontcache.c) have access to the mapObj. Using CPLSetConfigOption()/CPLGetConfigOption() might be one solution (thanks Even!).
 
 ### File Definition
 
@@ -65,7 +65,7 @@ This is primarily a resource to support the configuration of the MapServer CGI a
 
 ### New Source Files
 
-* _mapserver-config.cpp/mapserver-config.h_: core implementation, defines loading function and helper functions (e.g. msConfigGetEnv()) that preserve backward-compatibility (check environment and then the config).
+* _mapserver-config.cpp/mapserver-config.h_: core implementation, defines loading function and helper functions (e.g. msConfigGetEnv()).
 
 ### Source Files Changed
 
@@ -83,7 +83,7 @@ TBD
 
 ## Backwards Compatibility Issues
 
-This depends largely on whether a config file is required or not. If required then this obvious represents a departure from previous versions of MapServer. This will need to be the case if we really want to improve configuration separation for certain parts of the mapfile, for example plugins. 
+This proposal requires the use of a config file for CGI/FastCGI execution. This will change the installation and setup process a bit. However, functional changes should be relatively limited. 
 
 The regression test suite would need its own config file added.
 
