@@ -97,4 +97,4 @@ The config file will have to be read and processed incurring a bit of overhead. 
 
 ## Ticket ID and References
 
-* [POC Branch](https://github.com/sdlime/mapserver/tree/context)
+* [POC Branch](https://github.com/sdlime/mapserver/tree/config)
