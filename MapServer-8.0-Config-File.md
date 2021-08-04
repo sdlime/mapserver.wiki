@@ -1,7 +1,7 @@
 **Author:** Steve Lime<br>
 **Contact:** steve.lime@state.mn.us<br>
 **Status:** In progress<br>
-**Last update:** 2021-04-05<br>
+**Last update:** 2021-08-04<br>
 **Version:** MapServer 8.0<br>
 
 ## Overview
@@ -61,7 +61,14 @@ END
 
 ### MapScript Support
 
-This is primarily a resource to support the configuration of the MapServer CGI application. However...
+This is primarily a resource to support the configuration of the MapServer CGI application. However, there may be circumstances where it makes sense for MapScript to leverage the configuration. For example, if we require plugins to be registered in the configuration file then an application using plugins would have to reference the resource. The configuration file can carry arbitrary name:value pairs and could be useful for sharing information across scripts. As a result we propose providing a simple MapScript wrapper class that can be instantiated as necessary. Initially config file members are just hashes so MapScript hashObj methods apply. So for example:
+
+```
+# Perl Syntax
+$config = new mapscript::configObj('path to config file'); # could also read from the environment
+$mapfile = $config->{map}->get('mymapfile'); # grab value from configuration
+$map = new mapscript::mapObj($mapfile, $config); # $config is optional
+```
 
 ### New Source Files
 
@@ -73,6 +80,8 @@ This is primarily a resource to support the configuration of the MapServer CGI a
 * _mapserver.h_: add config member to mapObj struct.
 * _mapfile.c_: initialize config member of mapObj struct to NULL.
 * _mapservutil.c_: msCGILoadMap() uses msConfigGetEnv() instead of getenv(); adds configObj reference to mapObj.
+* _mapscript/swiginc/config.i_: basic Swig wrapper for a configObj.
+* _mapscript/swiginc/map.i_: extend mapObj constructors to take optional configObj.
 
 ### Build Files Changed
 
