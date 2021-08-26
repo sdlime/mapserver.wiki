@@ -1,7 +1,7 @@
 **Author:** Steve Lime<br>
 **Contact:** steve.lime@state.mn.us<br>
 **Status:** In progress<br>
-**Last update:** 2021-08-04<br>
+**Last update:** 2021-08-26<br>
 **Version:** MapServer 8.0<br>
 
 ## Overview
@@ -20,9 +20,11 @@ We propose introducing a mapserver config file (basically an ini file) that is l
 
 ### Identifying the Config File
 
-At present, a single environment variable (MS_CONFIG_FILE) is referenced to determine what config file to load. While it's somewhat ironic to propose using an environment variable to specify a configuration file that avoids setting environment variables - in this instance the approach allows different deployments (vhosts) on the same server to operate under different configs. It should be possible to set the config file via other mechanisms (e.g. at compile time) but that needs to be further investigated.
+At present, a single environment variable (MS_CONFIG_FILE) is referenced to determine what config file to load. While it's somewhat ironic to propose using an environment variable to specify a configuration file that avoids setting environment variables - in this instance the approach allows different deployments (vhosts) on the same server to operate under different configs. 
 
-### Processing the Confing File
+There will also be a default location (e.g. ${install dir}/etc/mapserver.conf) supported and set at compile time although specifics won't be known until the implementation is complete.
+
+### Processing the Config File
 
 The config file would look similar to a mapfile with familiar SECTION ... END constructs. In fact, we can use the existing lexer to process the file without incurring the overhead of adding another parser or dependencies on other libraries. The configObj stucture is basically just a series of hashes (hashObj) used to group similar configuration elements. Currently it consists of:
 
