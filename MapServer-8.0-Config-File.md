@@ -22,7 +22,7 @@ We propose introducing a mapserver config file (basically an ini file) that is l
 
 At present, a single environment variable (MS_CONFIG_FILE) is referenced to determine what config file to load. While it's somewhat ironic to propose using an environment variable to specify a configuration file that avoids setting environment variables - in this instance the approach allows different deployments (vhosts) on the same server to operate under different configs. 
 
-There will also be a default location (e.g. ${install dir}/etc/mapserver.conf) supported and set at compile time although specifics won't be known until the implementation is complete.
+In addition, a default location/filename (e.g. ${install dir}/etc/mapserver.conf) is supported and set at compile time. This can be overriden by the user at compile time using the -DMAPSERVER_CONFIG_FILE flag. Precedence is the environment variable then the default. If neither are available (and valid, see below) then mapserver will refuse to run.
 
 ### Processing the Config File
 
