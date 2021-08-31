@@ -1,3 +1,7 @@
+>
+> This draft is outdated, please see the official RFC at https://mapserver.org/development/rfc/ms-rfc-135.html
+>
+
 **Author:** Steve Lime<br>
 **Contact:** steve.lime@state.mn.us<br>
 **Status:** In progress<br>
